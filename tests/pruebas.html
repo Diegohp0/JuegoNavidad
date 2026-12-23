@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pruebas Automatizadas - Aventura Navideña</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0b1628;
+      color: #f4f7fb;
+      max-width: 820px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    .ok { color: #8cebe5; }
+    .fail { color: #ff8a8a; }
+    li { margin-bottom: 0.65rem; }
+  </style>
+</head>
+<body>
+  <h1>Pruebas Automatizadas del Motor y Sincronización</h1>
+  <p id="resumen"></p>
+  <ul id="lista"></ul>
+
+  <script type="module">
+    import { ejecutarBateriaPruebas } from './pruebas-nucleo.js';
+
+    const resultados = ejecutarBateriaPruebas();
+    const lista = document.getElementById('lista');
+    const resumen = document.getElementById('resumen');
+    let okCount = 0;
+
+    for (const r of resultados) {
+      const li = document.createElement('li');
+      if (r.ok) {
+        okCount += 1;
+        li.className = 'ok';
+        li.textContent = `✔ PASS: ${r.nombre}`;
+      } else {
+        li.className = 'fail';
+        li.textContent = `✘ FAIL: ${r.nombre} -> ${r.error}`;
+      }
+      lista.appendChild(li);
+    }
+
+    resumen.textContent = `Resultado total: ${okCount} de ${resultados.length} pruebas superadas.`;
+  </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "preguntasNormales": [
+    {
+      "id": "preg_custom_01",
+      "texto": "¿Qué regalos son populares para intercambios navideños?",
+      "respuestas": [
+        { "id": "r1", "texto": "Taza o termo", "puntos": 35 },
+        { "id": "r2", "texto": "Chocolates o dulces", "puntos": 25 },
+        { "id": "r3", "texto": "Bufanda o calcetines", "puntos": 20 },
+        { "id": "r4", "texto": "Velas aromáticas", "puntos": 12 },
+        { "id": "r5", "texto": "Tarjeta de regalo", "puntos": 8 }
+      ]
+    }
+  ],
+  "preguntasTormenta": [
+    {
+      "id": "tor_custom_01",
+      "texto": "¿Qué bebida caliente mexicana lleva tejocote, guayaba, caña y canela?",
+      "respuestaCorrecta": "Ponche navideño"
+    }
+  ]
+}

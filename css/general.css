@@ -1,0 +1,233 @@
+:root {
+  --fondo-noche: #0b1628;
+  --fondo-panel: #132238;
+  --fondo-tarjeta: #1a2e4a;
+  --borde-suave: rgba(255, 255, 255, 0.14);
+  --texto-principal: #f4f7fb;
+  --texto-secundario: #b8c7dc;
+  --rojo-navidad: #d62828;
+  --rojo-hover: #b81f1f;
+  --verde-pino: #1d7874;
+  --verde-hover: #155c59;
+  --dorado: #f4b942;
+  --peligro: #e63946;
+  --radio: 12px;
+  --sombra: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: radial-gradient(circle at top, #172d4d 0%, var(--fondo-noche) 75%);
+  color: var(--texto-principal);
+  min-height: 100vh;
+  line-height: 1.45;
+}
+
+.oculto {
+  display: none !important;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 0.65rem 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease, opacity 0.2s ease;
+  color: var(--texto-principal);
+  background: var(--fondo-tarjeta);
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primario {
+  background: var(--rojo-navidad);
+}
+.btn-primario:hover:not(:disabled) {
+  background: var(--rojo-hover);
+}
+
+.btn-secundario {
+  background: var(--verde-pino);
+}
+.btn-secundario:hover:not(:disabled) {
+  background: var(--verde-hover);
+}
+
+.btn-peligro {
+  background: #a41623;
+  border-color: rgba(255, 255, 255, 0.15);
+}
+.btn-peligro:hover:not(:disabled) {
+  background: #87101b;
+}
+
+.btn-fantasma {
+  background: transparent;
+  border-color: var(--borde-suave);
+}
+.btn-fantasma:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.campo-etiqueta {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--texto-secundario);
+  margin-bottom: 0.35rem;
+}
+
+.campo-entrada {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--borde-suave);
+  background: rgba(8, 17, 32, 0.85);
+  color: var(--texto-principal);
+  font-size: 0.95rem;
+}
+
+.campo-entrada:focus {
+  outline: 2px solid var(--dorado);
+  border-color: transparent;
+}
+
+.texto-ayuda {
+  color: var(--texto-secundario);
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+.texto-error {
+  color: #ff8a8a;
+  font-size: 0.9rem;
+  margin: 0.5rem 0 0;
+}
+
+.vista-menu,
+.vista-participantes-base {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.menu-tarjeta {
+  width: 100%;
+  max-width: 480px;
+  background: var(--fondo-panel);
+  border: 1px solid var(--borde-suave);
+  border-radius: var(--radio);
+  padding: 2rem;
+  text-align: center;
+  box-shadow: var(--sombra);
+}
+
+.menu-insignia {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(244, 185, 66, 0.16);
+  color: var(--dorado);
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.menu-tarjeta h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.9rem;
+}
+
+.menu-subtitulo {
+  color: var(--texto-secundario);
+  margin-bottom: 1.75rem;
+}
+
+.menu-acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 9, 18, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 100;
+}
+
+.modal-contenido {
+  width: 100%;
+  max-width: 400px;
+  background: var(--fondo-panel);
+  border: 1px solid var(--borde-suave);
+  border-radius: var(--radio);
+  padding: 1.5rem;
+  box-shadow: var(--sombra);
+}
+
+.modal-contenido h2 {
+  margin-top: 0;
+}
+
+.modal-botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.badge-info {
+  background: rgba(29, 120, 116, 0.35);
+  color: #8cebe5;
+}
+
+.badge-acento {
+  background: rgba(244, 185, 66, 0.25);
+  color: var(--dorado);
+}
+
+.badge-alerta {
+  background: rgba(230, 57, 70, 0.3);
+  color: #ffb3b9;
+}
+
+.badge-neutro {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--texto-secundario);
+}

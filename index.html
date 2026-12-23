@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aventura Navideña - Juego de Preguntas</title>
+  <link rel="stylesheet" href="./css/general.css">
+  <link rel="stylesheet" href="./css/moderador.css">
+  <link rel="stylesheet" href="./css/escenario.css">
+  <link rel="stylesheet" href="./css/participantes.css">
+</head>
+<body>
+  <!-- MENÚ PRINCIPAL -->
+  <main id="vista-menu" class="vista-menu">
+    <div class="menu-tarjeta">
+      <div class="menu-insignia">Edición Navideña</div>
+      <h1>Aventura en Trineo</h1>
+      <p class="menu-subtitulo">
+        Juego multijugador navideño de preguntas, recorrido por casas, premios y eventos especiales.
+      </p>
+
+      <div class="menu-acciones">
+        <button id="btn-abrir-modal-mod" type="button" class="btn btn-primario">
+          Entrar como Moderador
+        </button>
+        <button id="btn-entrar-participante" type="button" class="btn btn-secundario">
+          Entrar como Participante
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal sencillo de contraseña para moderador -->
+    <div id="modal-password-mod" class="modal oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-pass">
+      <div class="modal-contenido">
+        <h2 id="titulo-modal-pass">Acceso de Moderador</h2>
+        <p class="texto-ayuda">
+          Ingresa la contraseña de interfaz para abrir los controles de la partida.
+        </p>
+        <form id="form-password-mod">
+          <label for="input-password-mod" class="campo-etiqueta">Contraseña</label>
+          <input
+            id="input-password-mod"
+            type="password"
+            class="campo-entrada"
+            autocomplete="current-password"
+            placeholder="Contraseña de moderación"
+            required
+          >
+          <p id="error-password-mod" class="texto-error oculto"></p>
+          <div class="modal-botones">
+            <button type="button" id="btn-cancelar-mod" class="btn btn-fantasma">Cancelar</button>
+            <button type="submit" class="btn btn-primario">Ingresar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- PANEL DEL MODERADOR -->
+  <section id="vista-moderador" class="vista-moderador oculto" aria-label="Panel del moderador">
+    <header class="mod-cabecera">
+      <div class="mod-cabecera-izq">
+        <h1>Panel del Moderador</h1>
+        <div class="mod-badges">
+          <span id="mod-badge-estado" class="badge badge-info">En curso</span>
+          <span id="mod-badge-ronda" class="badge">Ronda 1</span>
+          <span id="mod-badge-turno" class="badge badge-acento">Turno: Jugador 1</span>
+          <span id="mod-badge-sync" class="badge badge-neutro">Conectando...</span>
+        </div>
+      </div>
+
+      <div class="mod-cabecera-der">
+        <button id="btn-salir-menu-mod" type="button" class="btn btn-fantasma">Volver al menú</button>
+      </div>
+    </header>
+
+    <div id="mod-banner-alerta" class="mod-banner-alerta oculto"></div>
+
+    <nav class="mod-tabs" role="tablist" aria-label="Secciones de control">
+      <button type="button" class="mod-tab activa" data-tab="partida" role="tab" aria-selected="true">
+        Partida
+      </button>
+      <button type="button" class="mod-tab" data-tab="preguntas" role="tab" aria-selected="false">
+        Preguntas
+      </button>
+      <button type="button" class="mod-tab" data-tab="jugadores" role="tab" aria-selected="false">
+        Jugadores
+      </button>
+      <button type="button" class="mod-tab" data-tab="premios" role="tab" aria-selected="false">
+        Premios y casas
+      </button>
+      <button type="button" class="mod-tab" data-tab="eventos" role="tab" aria-selected="false">
+        Eventos especiales <span id="badge-tab-eventos" class="tab-punto oculto">!</span>
+      </button>
+    </nav>
+
+    <div class="mod-contenido">
+      <section id="tab-partida" class="mod-panel activa" role="tabpanel">
+        <div class="rejilla-dos">
+          <article class="tarjeta">
+            <h2>Control de Partida y Rondas</h2>
+            <div id="partida-resumen-estado" class="bloque-datos"></div>
+            <div class="acciones-fila">
+              <button id="btn-cerrar-ronda" type="button" class="btn btn-primario">
+                Sumar puntos y cerrar ronda
+              </button>
+              <button id="btn-reiniciar-partida" type="button" class="btn btn-peligro">
+                Reiniciar partida
+              </button>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <h2>Marcador General</h2>
+            <div id="partida-marcador" class="marcador-lista"></div>
+            <hr class="divisor">
+            <h3>Nombres de jugadores</h3>
+            <form id="form-nombres-jugadores" class="form-en-linea">
+              <input id="input-nombre-j1" type="text" class="campo-entrada" placeholder="Nombre Jugador 1" maxlength="24">
+              <input id="input-nombre-j2" type="text" class="campo-entrada" placeholder="Nombre Jugador 2" maxlength="24">
+              <button type="submit" class="btn btn-secundario">Guardar nombres</button>
+            </form>
+          </article>
+        </div>
+
+        <article class="tarjeta">
+          <h2>Registro reciente de acciones</h2>
+          <ul id="mod-bitacora" class="bitacora-lista"></ul>
+        </article>
+      </section>
+
+      <section id="tab-preguntas" class="mod-panel" role="tabpanel">
+        <div class="rejilla-preguntas">
+          <article class="tarjeta">
+            <div class="cabecera-tarjeta">
+              <h2>Pregunta Actual</h2>
+              <div id="preg-indicador-turno" class="badge badge-acento"></div>
+            </div>
+
+            <div id="preg-aviso-bloqueo" class="aviso-inline oculto"></div>
+
+            <div class="preg-selector-fila">
+              <label for="select-pregunta-ronda" class="campo-etiqueta">Cambiar pregunta de esta ronda:</label>
+              <div class="form-en-linea">
+                <select id="select-pregunta-ronda" class="campo-entrada"></select>
+                <button id="btn-cargar-pregunta-sel" type="button" class="btn btn-fantasma">Cargar</button>
+              </div>
+            </div>
+
+            <div class="preg-caja-texto">
+              <p id="preg-texto-actual" class="preg-titulo"></p>
+              <div class="preg-meta-ronda">
+                <span>Puntos de la ronda: <strong id="preg-puntos-ronda">0</strong></span>
+                <span>Errores: <strong id="preg-errores-actuales">0 / 3</strong></span>
+              </div>
+            </div>
+
+            <div id="preg-lista-respuestas" class="respuestas-lista"></div>
+
+            <div class="acciones-fila">
+              <button id="btn-registrar-error" type="button" class="btn btn-peligro">
+                Registrar error (X)
+              </button>
+              <button id="btn-finalizar-pregunta-ronda" type="button" class="btn btn-primario">
+                Finalizar pregunta y avanzar trineo
+              </button>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <h2>Cargar Banco de Preguntas (.json)</h2>
+            <p class="texto-ayuda">
+              Puedes importar un archivo JSON propio para actualizar las preguntas normales y las de tormenta sin tocar el código.
+            </p>
+            <div class="acciones-columna">
+              <label class="btn btn-secundario btn-archivo">
+                Seleccionar archivo JSON
+                <input id="input-cargar-json" type="file" accept=".json,application/json">
+              </label>
+              <button id="btn-descargar-plantilla-json" type="button" class="btn btn-fantasma">
+                Descargar JSON actual como plantilla
+              </button>
+            </div>
+            <p id="estado-carga-json" class="texto-ayuda"></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="tab-jugadores" class="mod-panel" role="tabpanel">
+        <div id="jugadores-detalle-grid" class="rejilla-dos"></div>
+      </section>
+
+      <section id="tab-premios" class="mod-panel" role="tabpanel">
+        <article class="tarjeta">
+          <h2>Último Encuentro por Jugador</h2>
+          <p class="texto-ayuda">
+            Consulta informativa de los encuentros aleatorios resueltos al llegar a una casa. No es editable manualmente.
+          </p>
+          <div id="premios-ultimos-encuentros" class="rejilla-dos"></div>
+        </article>
+
+        <article class="tarjeta">
+          <h2>Historial de Llegadas a Casas</h2>
+          <ul id="premios-historial-casas" class="bitacora-lista"></ul>
+        </article>
+      </section>
+
+      <section id="tab-eventos" class="mod-panel" role="tabpanel">
+        <div class="rejilla-dos">
+          <article class="tarjeta">
+            <h2>Sugerencias de Eventos</h2>
+            <p class="texto-ayuda">
+              El generador evalúa cada 30 segundos (~5% de probabilidad, promedio 1 evento cada 10 minutos) si no hay otro evento ni avería activa.
+            </p>
+            <div id="eventos-estado-generador" class="bloque-datos"></div>
+            <div id="eventos-caja-sugerencia" class="caja-sugerencia"></div>
+          </article>
+
+          <article class="tarjeta">
+            <h2>Evento Especial Activo</h2>
+            <div id="eventos-caja-activo" class="caja-evento-activo"></div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- VISTA DE PARTICIPANTES (Escenario navideño de solo lectura) -->
+  <section id="vista-participantes" class="vista-participantes oculto" aria-label="Escenario del juego">
+    <header class="part-barra-superior">
+      <div class="part-barra-interior">
+        <div class="part-barra-top-meta">
+          <div class="mod-badges">
+            <span id="part-badge-ronda" class="badge badge-acento">Ronda 1</span>
+            <span id="part-badge-conexion" class="badge badge-neutro">Conectando...</span>
+          </div>
+          <div class="part-acciones-hud">
+            <button id="btn-toggle-pregunta" type="button" class="btn btn-fantasma btn-compacto">
+              Ocultar pregunta
+            </button>
+            <button id="btn-salir-menu-part" type="button" class="btn btn-fantasma btn-compacto">
+              Salir
+            </button>
+          </div>
+        </div>
+        <div id="part-marcador-superior" class="part-marcador-superior"></div>
+      </div>
+    </header>
+
+    <div class="part-capa-flotante">
+      <div id="part-estado-espera" class="part-estado-espera-card">
+        <h2>Preparando el trineo...</h2>
+        <p class="texto-ayuda">
+          Esperando a que el moderador inicie o publique la partida.
+        </p>
+      </div>
+
+      <div id="part-contenido-activo" class="oculto">
+        <div id="part-banner-victoria" class="part-banner-victoria oculto"></div>
+        <div id="part-aviso-evento" class="part-aviso-evento oculto"></div>
+        <div id="part-banner-tormenta" class="part-banner-tormenta oculto"></div>
+        <div id="part-ventana-pregunta" class="part-ventana-pregunta"></div>
+      </div>
+    </div>
+
+    <div id="escenario-ciudad" class="escenario-ciudad">
+      <div class="escenario-estrellas" aria-hidden="true"></div>
+      <div class="escenario-luna" aria-hidden="true"></div>
+
+      <div class="escenario-montanas" aria-hidden="true">
+        <svg viewBox="0 0 1440 200" preserveAspectRatio="none">
+          <path d="M0,200 L0,120 L140,42 L290,115 L450,25 L620,122 L790,38 L980,128 L1160,30 L1320,110 L1440,65 L1440,200 Z" fill="#13294b" />
+          <path d="M140,42 L185,68 L158,72 L140,60 L118,75 L96,67 Z" fill="#dcecff" opacity="0.7" />
+          <path d="M450,25 L505,58 L475,65 L450,48 L420,66 L395,57 Z" fill="#dcecff" opacity="0.75" />
+          <path d="M790,38 L842,68 L814,72 L790,56 L760,72 L738,65 Z" fill="#dcecff" opacity="0.7" />
+          <path d="M1160,30 L1215,62 L1184,68 L1160,52 L1128,68 L1106,58 Z" fill="#dcecff" opacity="0.75" />
+          <path d="M0,200 L0,145 L210,88 L410,148 L640,80 L870,145 L1080,92 L1290,145 L1440,104 L1440,200 Z" fill="#1b3a63" />
+        </svg>
+      </div>
+
+      <div class="escenario-velo-tormenta" aria-hidden="true"></div>
+      <canvas id="canvas-nieve" class="canvas-nieve" aria-hidden="true"></canvas>
+
+      <div id="escenario-viewport" class="escenario-viewport">
+        <div id="escenario-pista" class="escenario-pista">
+          <div id="capa-pinos" class="capa-pinos" aria-hidden="true"></div>
+
+          <div class="capa-suelo-ruta" aria-hidden="true">
+            <div class="ruta-camino"></div>
+          </div>
+
+          <div class="hito-salida" style="left: 4%;">
+            <div class="hito-cartel">Salida</div>
+            <div class="hito-poste"></div>
+          </div>
+
+          <div class="hito-meta" style="left: 93.5%;">
+            <div class="hito-cartel">Meta &gt;1000</div>
+            <div class="hito-poste"></div>
+          </div>
+
+          <div id="capa-casas" class="capa-casas"></div>
+          <div id="capa-trineos" class="capa-trineos"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
