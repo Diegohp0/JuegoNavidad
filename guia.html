@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentación Técnica y Manual - Aventura en Trineo</title>
+  <style>
+    :root {
+      --bg: #081224;
+      --bg-sidebar: #0d1a33;
+      --bg-card: #122342;
+      --bg-code: #070e1c;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #eef3fb;
+      --text-muted: #b5c4dc;
+      --gold: #f4b942;
+      --red: #e04444;
+      --teal: #2bb3a9;
+      --blue: #7bc4ff;
+      --radius: 12px;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #162c52 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    /* Barra lateral */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      padding: 1.5rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .brand {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+    }
+
+    .brand-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(244, 185, 66, 0.16);
+      color: var(--gold);
+      margin-bottom: 0.45rem;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.22rem;
+      line-height: 1.25;
+    }
+
+    .brand p {
+      margin: 0.35rem 0 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .nav-grupo-titulo {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      margin: 0.4rem 0;
+      font-weight: 700;
+    }
+
+    .nav-lista {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    .nav-lista a {
+      display: block;
+      padding: 0.45rem 0.65rem;
+      border-radius: 8px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-lista a:hover {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+    }
+
+    /* Contenido principal */
+    .contenido {
+      padding: 2rem clamp(1.25rem, 4vw, 3.25rem) 4rem;
+      max-width: 1080px;
+      width: 100%;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(214, 40, 40, 0.2), rgba(29, 120, 116, 0.22));
+      border: 1px solid rgba(244, 185, 66, 0.35);
+      border-radius: 16px;
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.75rem;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    .badges-fila {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.24rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    .chip.gold { color: var(--gold); border-color: rgba(244, 185, 66, 0.45); }
+    .chip.teal { color: #8ff2ea; border-color: rgba(43, 179, 169, 0.45); }
+    .chip.red { color: #ffadad; border-color: rgba(224, 68, 68, 0.45); }
+
+    section.bloque {
+      margin-bottom: 2.5rem;
+      scroll-margin-top: 1.25rem;
+    }
+
+    .titulo-seccion {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 1.42rem;
+      margin: 0 0 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid rgba(244, 185, 66, 0.32);
+    }
+
+    .num-sec {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 0.6rem;
+      font-size: 1.12rem;
+      color: var(--gold);
+    }
+
+    .card h4 {
+      margin: 1rem 0 0.45rem;
+      font-size: 0.98rem;
+      color: var(--blue);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    /* Diagramas de flujo */
+    .diagrama {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 1rem;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 0.85rem 0;
+    }
+
+    .nodo {
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      background: #172d52;
+      border: 1px solid rgba(123, 196, 255, 0.35);
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .nodo small {
+      display: block;
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+    }
+
+    .flecha {
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 1.15rem;
+    }
+
+    /* Tablas */
+    .tabla-wrap {
+      overflow-x: auto;
+      margin: 0.75rem 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 0.65rem 0.8rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(7, 14, 28, 0.7);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    /* Código */
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      background: rgba(7, 14, 28, 0.85);
+      padding: 0.14rem 0.4rem;
+      border-radius: 5px;
+      color: #a6f2ec;
+    }
+
+    pre {
+      margin: 0.75rem 0;
+      padding: 1rem;
+      border-radius: 10px;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: #dce9ff;
+    }
+
+    /* Avisos */
+    .aviso {
+      border-radius: 10px;
+      padding: 0.9rem 1.05rem;
+      margin: 0.85rem 0;
+      border-left: 4px solid var(--gold);
+      background: rgba(244, 185, 66, 0.1);
+      font-size: 0.92rem;
+    }
+
+    .aviso.alerta {
+      border-left-color: var(--red);
+      background: rgba(224, 68, 68, 0.13);
+    }
+
+    .aviso.info {
+      border-left-color: var(--teal);
+      background: rgba(43, 179, 169, 0.12);
+    }
+
+    /* Acordeón por módulo */
+    details.modulo {
+      background: rgba(7, 14, 28, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+
+    details.modulo summary {
+      cursor: pointer;
+      padding: 0.85rem 1rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      list-style: none;
+    }
+
+    details.modulo summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.modulo[open] summary {
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .modulo-cuerpo {
+      padding: 0.9rem 1.1rem;
+      font-size: 0.92rem;
+    }
+
+    .lista-pasos {
+      padding-left: 1.25rem;
+      margin: 0.5rem 0;
+    }
+
+    .lista-pasos li {
+      margin-bottom: 0.45rem;
+    }
+
+    @media (max-width: 960px) {
+      body {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- MENÚ LATERAL -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-tag">Documentación Completa</div>
+      <h1>Aventura en Trineo</h1>
+      <p>Juego navideño multijugador en tiempo real sin servidor propio.</p>
+    </div>
+
+    <nav aria-label="Índice de documentación">
+      <div class="nav-grupo-titulo">Arquitectura y Código</div>
+      <ul class="nav-lista">
+        <li><a href="#arquitectura">1. Arquitectura del sistema</a></li>
+        <li><a href="#estructura">2. Estructura de archivos y CSS</a></li>
+        <li><a href="#modulos-motor">3. Módulos del motor (JS)</a></li>
+        <li><a href="#sincronizacion">4. Firebase y sincronización</a></li>
+        <li><a href="#interfaz-animaciones">5. Interfaz y animaciones locales</a></li>
+      </ul>
+
+      <div class="nav-grupo-titulo">Uso y Despliegue</div>
+      <ul class="nav-lista">
+        <li><a href="#flujo-juego">6. Reglas y manual de uso</a></li>
+        <li><a href="#firebase-github">7. Conectar Firebase y GitHub Pages</a></li>
+        <li><a href="#json-preguntas">8. Personalizar preguntas JSON</a></li>
+        <li><a href="#consideraciones">9. Consideraciones del proyecto</a></li>
+        <li><a href="#pruebas">10. Pruebas automatizadas</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- CONTENIDO -->
+  <main class="contenido">
+    <header class="hero">
+      <h2>Guía Técnica, Funcional y Manual de Operación</h2>
+      <p>
+        Explicación detallada módulo por módulo de <strong>Aventura en Trineo</strong>, una aplicación web interactiva
+        construida con HTML5, CSS3, JavaScript ES Modules, Canvas 2D y Firebase Realtime Database, optimizada para
+        ejecutarse de forma estática desde GitHub Pages.
+      </p>
+      <div class="badges-fila">
+        <span class="chip gold">Autoridad en Moderador</span>
+        <span class="chip teal">Participantes Solo Lectura</span>
+        <span class="chip">Zero Build / ES Modules</span>
+        <span class="chip red">Firebase Realtime DB</span>
+      </div>
+    </header>
+
+    <!-- 1. ARQUITECTURA -->
+    <section id="arquitectura" class="bloque">
+      <h2 class="titulo-seccion"><span class="num-sec">1</span> Arquitectura General del Sistema</h2>
+
+      <div class="card">
+        <h3>Modelo de Autoridad Centralizada (Host-Authoritative)</h3>
+        <p>
+          Al no existir un servidor backend propio, toda la lógica de negocio vive exclusivamente en el navegador del
+          <strong>Moderador</strong>. Los dispositivos de los <strong>Participantes</strong> actúan como terminales
+          visuales de solo lectura.
+        </p>
+
+        <div class="diagrama" aria-label="Flujo de sincronización">
+          <div class="nodo">Moderador<small>ControladorModerador</small></div>
+          <span class="flecha">&rarr;</span>
+          <div class="nodo">MotorPartida<small>Reglas, azar, avance</small></div>
+          <span class="flecha">&rarr;</span>
+          <div class="nodo">Firebase RTDB<small>/partida (estado + eventos)</small></div>
+          <span class="flecha">&rarr;</span>
+          <div class="nodo">GestorEstadoCliente<small>Diff + deduplicación</small></div>
+          <span class="flecha">&rarr;</span>
+          <div class="nodo">Escenario &amp; Canvas<small>Animaciones locales</small></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="aviso info">
+            <strong>Responsabilidades exclusivas del Moderador:</strong>
+            <ul class="lista-pasos">
+              <li>Crear y reiniciar jugadores, rondas y preguntas.</li>
+              <li>Calcular puntos, aplicar multiplicadores (Galleta / Avería) y redondear avances.</li>
+              <li>Sortear encuentros aleatorios de casas en tiempo de ejecución.</li>
+              <li>Evaluar sugerencias periódicas de eventos y resolver tormentas.</li>
+              <li>Publicar actualizaciones atómicas en Firebase mediante <code>update()</code>.</li>
+            </ul>
+          </div>
+          <div class="aviso">
+            <strong>Principio fundamental de sincronización:</strong>
+            <p style="margin: 0.35rem 0 0;">
+              <strong>Nunca se envían instrucciones de animación a Firebase.</strong> Se publica el estado resultante y un
+              registro ordenado de acontecimientos (<code>registroEventos</code>) con identificadores únicos. Cada
+              dispositivo participante interpreta esos cambios y ejecuta localmente sus animaciones.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Primera conexión vs. Actualizaciones incrementales</h3>
+        <p>
+          Cuando un participante se conecta tarde, recarga la página o recupera la conexión, el sistema debe comportarse de
+          manera distinta a una jugada en vivo:
+        </p>
+        <ul class="lista-pasos">
+          <li>
+            <strong>Primera conexión (<code>esPrimeraConexion === true</code>):</strong> <code>GestorEstadoCliente</code>
+            guarda la instantánea actual, marca todos los IDs existentes en <code>registroEventos</code> como ya vistos y
+            <code>MotorAnimacionesEscenario.aplicarEstadoInicial()</code> coloca ambos trineos y el clima directamente en
+            pantalla <em>sin reproducir movimientos ni luces históricas</em>.
+          </li>
+          <li>
+            <strong>Actualización incremental:</strong> Si un trineo cruzó 2 casas en una misma ronda (por ejemplo, Casa 1
+            con Decoración y Casa 2 con Luces encendidas), un único snapshot podría ocultar el paso por la Casa 1 si solo se
+            compararan posiciones inicial y final. Gracias a <code>registroEventos</code> ordenado por <code>secuencia</code>,
+            el cliente reproduce la cola paso a paso sin perder transiciones intermedias ni duplicar eventos ya vistos.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. ESTRUCTURA -->
+    <section id="estructura" class="bloque">
+      <h2 class="titulo-seccion"><span class="num-sec">2</span> Estructura de Archivos y Capas CSS</h2>
+
+      <div class="card">
+        <h3>Organización modular del proyecto</h3>
+        <pre>aventura-navidena/
+├── index.html                  # Menú principal, panel del moderador y escenario de participantes
+├── documentacion.html          # Esta guía técnica y manual de usuario autocontenido
+├── DOCUMENTACION.md            # Versión Markdown para lectura rápida en GitHub
+├── package.json                # Habilita "type": "module" para correr pruebas en Node.js
+├── preguntas.ejemplo.json      # Plantilla JSON editable para cargar nuevas preguntas
+├── css/
+│   ├── general.css             # Variables CSS, botones, formularios, modales y badges
+│   ├── moderador.css           # Maquetación de las 5 pestañas y tarjetas de control
+│   ├── escenario.css           # Cielo nocturno, montañas, 10 casas, trineos y animaciones CSS
+│   └── participantes.css       # HUD superior fijo, ventana navideña de pregunta y avisos
+├── js/
+│   ├── config.js               # Constantes editables y credenciales FIREBASE_CONFIG
+│   ├── jugador.js              # Modelo y utilidades del estado del jugador
+│   ├── preguntas.js            # Banco inicial, validador JSON, rondas y strikes
+│   ├── recorrido.js            # Distancias enteras, cruce de casas y detección de meta
+│   ├── encuentros.js           # Sorteo ponderado independiente por llegada a casa
+│   ├── premios.js              # Reglas de Galleta, Zanahoria y consumo automático
+│   ├── eventos.js              # Avería, Tormenta de nieve y temporizador de sugerencias
+│   ├── partida.js              # Orquestador central MotorPartida (lógica pura)
+│   ├── firebase.js             # SDK modular CDN + respaldo local BroadcastChannel/localStorage
+│   ├── estado.js               # GestorEstadoCliente (estadoAnterior/Actual y deduplicación)
+│   ├── moderador.js            # ControladorModerador (enlace DOM del panel de control)
+│   ├── participantes.js        # ControladorParticipantes (escenario SVG, HUD y lectura)
+│   ├── animaciones.js          # SistemaNieveCanvas + MotorAnimacionesEscenario (cola async)
+│   └── main.js                 # Punto de entrada, menú, contraseña UI y ciclo de vida
+├── tests/
+│   ├── pruebas-nucleo.js       # 10 bloques de pruebas automatizadas (reglas y casos límite)
+│   ├── pruebas.mjs             # Ejecutor CLI para Node.js
+│   └── pruebas.html            # Ejecutor visual para navegador
+└── assets/                     # Carpetas reservadas para recursos gráficos externos opcionales</pre>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Hojas de estilo de la aplicación</h3>
+          <ul class="lista-pasos">
+            <li><code>css/general.css</code>: Define la paleta nocturna navideña en variables CSS (<code>--fondo-noche</code>, <code>--rojo-navidad</code>, <code>--verde-pino</code>, <code>--dorado</code>), sistema de botones, modales y badges.</li>
+            <li><code>css/moderador.css</code>: Rejillas responsivas (<code>rejilla-dos</code>, <code>rejilla-preguntas</code>), pestañas accesibles con indicador de alerta y bitácora desplazable.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Hojas de estilo del escenario</h3>
+          <ul class="lista-pasos">
+            <li><code>css/escenario.css</code>: Renderiza cielo con estrellas titilantes, luna, montañas, bosque de pinos, carretera nevada, hito de <em>Salida</em> y <em>Meta &gt;1000</em>, casas iluminables (<code>.casa--iluminada</code>) y keyframes de galope/retroceso/sacudida.</li>
+            <li><code>css/participantes.css</code>: Fija el marcador superior por encima de cualquier capa (<code>z-index: 90</code>), ubica la ventana emergente de pregunta sobre el cielo para no tapar las casas ni trineos, y adapta el tamaño en tabletas y móviles.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MÓDULOS DEL MOTOR -->
+    <section id="modulos-motor" class="bloque">
+      <h2 class="titulo-seccion"><span class="num-sec">3</span> Explicación Detallada del Código: Motor del Juego</h2>
+      <p>
+        Todos los archivos del motor (<code>config.js</code>, <code>jugador.js</code>, <code>preguntas.js</code>,
+        <code>recorrido.js</code>, <code>encuentros.js</code>, <code>premios.js</code>, <code>eventos.js</code>,
+        <code>partida.js</code>) están escritos en JavaScript puro sin referencias a <code>window</code> ni al DOM,
+        lo que permite probarlos de forma aislada y determinista.
+      </p>
+
+      <details class="modulo" open>
+        <summary><code>js/config.js</code> <span>Configuración global y parámetros modificables</span></summary>
+        <div class="modulo-cuerpo">
+          <p>Centraliza todas las constantes de equilibrio del juego mediante un objeto congelado <code>CONFIG</code> y la estructura <code>FIREBASE_CONFIG</code>:</p>
+          <div class="tabla-wrap">
+            <table>
+              <thead>
+                <tr><th>Constante</th><th>Valor</th><th>Función en el juego</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>CONTRASENA_MODERADOR</code></td><td><code>'navidad2026'</code></td><td>Contraseña de interfaz para abrir el panel del moderador.</td></tr>
+                <tr><td><code>TOTAL_CASAS</code> / <code>PUNTOS_POR_CASA</code></td><td><code>10</code> / <code>100</code></td><td>Ubica las casas en las posiciones 100, 200, ..., 1000.</td></tr>
+                <tr><td><code>META_POSICION</code></td><td><code>1000</code></td><td>El jugador gana estrictamente cuando <code>posicion &gt; 1000</code>.</td></tr>
+                <tr><td><code>MAX_ERRORES_TURNO</code></td><td><code>3</code></td><td>Al tercer error termina el turno del jugador actual.</td></tr>
+                <tr><td><code>AUTO_CERRAR_RONDA_TRES_ERRORES</code></td><td><code>false</code></td><td>Si es <code>false</code>, bloquea puntuación tras 3 errores y espera que el moderador cierre la ronda para que la audiencia vea el 3er error.</td></tr>
+                <tr><td><code>RETROCESO_LUCES</code></td><td><code>10</code></td><td>Posición resultante = <code>posCasa - 10</code> al activar Luces encendidas.</td></tr>
+                <tr><td><code>BONUS_DECORACION</code></td><td><code>20</code></td><td>Puntos inmediatos de avance al obtener Decoración navideña.</td></tr>
+                <tr><td><code>MAX_ZANAHORIAS</code> / <code>MAX_GALLETAS_POR_RONDA</code></td><td><code>1</code> / <code>1</code></td><td>Impide acumular más de 1 escudo y evita multiplicar ×4 con múltiples galletas.</td></tr>
+                <tr><td><code>PROBABILIDADES_CASA</code></td><td><code>30/20/20/15/15</code></td><td>Pesos relativos para <em>nada, galleta, zanahoria, decoración, luces</em>.</td></tr>
+                <tr><td><code>MAX_PENALIZACION_TORMENTA</code></td><td><code>50</code></td><td>Base del retroceso: <code>Math.round(50 * intensidad)</code>.</td></tr>
+                <tr><td><code>INTERVALO_SUGERENCIA_EVENTO_MS</code> / <code>PROBABILIDAD_SUGERENCIA_EVENTO</code></td><td><code>30000</code> / <code>0.05</code></td><td>Evalúa cada 30 segundos con 5% de probabilidad (~1 evento cada 10 minutos en promedio).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details class="modulo">
+        <summary><code>js/jugador.js</code> <span>Modelo de jugador e independencia de métricas</span></summary>
+        <div class="modulo-cuerpo">
+          <p>Expone <code>crearJugador</code>, <code>clonarJugador</code>, <code>tieneGalletaDisponible</code>, <code>tieneZanahoria</code> y <code>tieneAveriaParaRonda</code>.</p>
+          <p>Mantiene estrictamente separados tres valores numéricos distintos:</p>
+          <ul class="lista-pasos">
+            <li><code>puntosRonda</code>: puntos obtenidos en la pregunta abierta actual antes de cerrar la ronda.</li>
+            <li><code>puntosTotales</code>: suma histórica de puntos ganados en preguntas (no se altera por galletas, averías ni retrocesos).</li>
+            <li><code>posicion</code>: ubicación física entera del trineo sobre el recorrido (<code>0..1000+</code>).</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="modulo">
+        <summary><code>js/preguntas.js</code> <span>Catálogo, validación JSON y control de ronda</span></summary>
+        <div class="modulo-cuerpo">
+          <ul class="lista-pasos">
+            <li><code>BANCO_PREGUNTAS_DEFECTO</code>: incluye 6 preguntas de respuestas múltiples y 4 preguntas especiales de tormenta.</li>
+            <li><code>validarBancoPreguntasJSON(datos)</code>: valida que existan arreglos no vacíos de <code>preguntasNormales</code> (con texto y puntos numéricos &ge; 0) y <code>preguntasTormenta</code> (con <code>respuestaCorrecta</code>).</li>
+            <li><code>revelarRespuestaEnRonda(ronda, respuestaId, jugadorId, { permitirSinPuntuar })</code>: impide revelar dos veces la misma respuesta y bloquea puntuar si <code>turnoFinalizado</code> es verdadero, salvo que se revele explícitamente sin puntos para mostrar las respuestas faltantes al público.</li>
+            <li><code>registrarErrorEnRonda(ronda, jugadorId, maxErrores)</code>: incrementa el contador de errores; al llegar a 3 marca <code>turnoFinalizado = true</code>.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="modulo">
+        <summary><code>js/recorrido.js</code> <span>Cálculo entero de distancia y detección ordenada de casas</span></summary>
+        <div class="modulo-cuerpo">
+          <ul class="lista-pasos">
+            <li><code>obtenerPosicionCasa(numeroCasa)</code>: devuelve <code>numeroCasa * PUNTOS_POR_CASA</code>.</li>
+            <li><code>calcularAvanceEnRecorrido(puntosAvance)</code>: redondea con <code>Math.round(...)</code> para garantizar que nunca existan posiciones decimales.</li>
+            <li><code>encontrarSiguienteCasaAlcanzada(posActual, posObjetivo)</code>: recorre casas de la 1 a la 10 y devuelve la primera casa tal que <code>posActual &lt; posCasa &lt;= posObjetivo</code>.</li>
+            <li><code>superaMeta(posicion)</code> y <code>limitarPosicionMinima(posicion)</code>: verifican <code>&gt; 1000</code> y limitan retrocesos en <code>&gt;= 0</code>.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="modulo">
+        <summary><code>js/encuentros.js</code> <span>Sorteo aleatorio independiente por llegada</span></summary>
+        <div class="modulo-cuerpo">
+          <p>
+            <code>sortearResultadoCasa(probabilidades, rng)</code> realiza un sorteo ponderado puro cada vez que un trineo
+            alcanza una casa. Acepta una función <code>rng</code> inyectable (por defecto <code>Math.random</code>) para pruebas
+            automatizadas. No almacena ningún historial por número de casa, garantizando que dos jugadores (o el mismo jugador
+            al volver tras un retroceso) puedan obtener resultados distintos en la misma casa.
+          </p>
+        </div>
+      </details>
+
+      <details class="modulo">
+        <summary><code>js/premios.js</code> <span>Inventario, Galleta, Zanahoria y Decoración</span></summary>
+        <div class="modulo-cuerpo">
+          <ul class="lista-pasos">
+            <li><code>otorgarGalleta(jugador)</code> y <code>consumirGalletaParaRonda(jugador)</code>: permite guardar galletas pero consume exactamente <strong>1</strong> por ronda (duplica avance una sola vez, nunca &times;4).</li>
+            <li><code>otorgarZanahoria(jugador)</code>: si ya tiene <code>1</code> zanahoria, no agrega otra (escudo único).</li>
+            <li><code>consumirZanahoriaContraAveria(jugador)</code>: se ejecuta automáticamente dentro de <code>aplicarAveriaAJugador</code>; si hay zanahoria, la consume y anula la avería.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="modulo">
+        <summary><code>js/eventos.js</code> <span>Avería, Tormenta de nieve y programador de 30 segundos</span></summary>
+        <div class="modulo-cuerpo">
+          <ul class="lista-pasos">
+            <li><code>hayEventoOSugerenciaActiva(estadoPartida)</code>: devuelve <code>true</code> si hay una sugerencia sin responder, una tormenta activa o alguna avería pendiente en cualquier jugador. Esto impide cualquier solapamiento de eventos.</li>
+            <li><code>intentarGenerarSugerencia(...)</code>: sortea si aparece sugerencia (5% de probabilidad) y elige al 50% entre <code>averia</code> y <code>tormenta</code>.</li>
+            <li><code>aplicarAveriaAJugador(jugador, numeroRonda)</code>: asigna la avería a la ronda actual del jugador en turno (o la anula si tenía zanahoria).</li>
+            <li><code>calcularRetrocesoTormenta(intensidad)</code>: valida <code>0 &lt;= intensidad &lt;= 1</code> y devuelve <code>Math.round(50 * intensidad)</code>.</li>
+            <li><code>ProgramadorSugerencias</code>: encapsula el <code>setInterval</code> de 30 segundos exclusivamente en el moderador.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="modulo">
+        <summary><code>js/partida.js</code> <span>Orquestador central <code>MotorPartida</code></span></summary>
+        <div class="modulo-cuerpo">
+          <p>Coordina todo el ciclo de vida de la partida y emite eventos numerados en <code>registroEventos</code>:</p>
+          <ul class="lista-pasos">
+            <li><code>cerrarRonda()</code>: calcula <code>multiplicador</code> (Galleta &times;2, Avería &times;0.5), redondea <code>puntosAvance</code> a entero, suma <code>puntosBase</code> a <code>puntosTotales</code>, llama a <code>_aplicarAvanceConEncuentros()</code> y, si nadie ganó, incrementa <code>numeroRonda</code>, alterna <code>turnoJugadorId</code> y abre la siguiente pregunta.</li>
+            <li><code>_aplicarAvanceConEncuentros(jugadorId, puntosAvanceInicial)</code>: ejecuta un bucle <code>while (restante &gt; 0)</code> que avanza tramo por tramo hasta cada casa alcanzada en orden ascendente:
+              <ul>
+                <li>Si sale <strong>Decoración</strong>, suma <code>+20</code> directamente a <code>restante</code> (pudiendo alcanzar casas adicionales en ese mismo turno).</li>
+                <li>Si sale <strong>Luces encendidas</strong>, fija la posición en <code>posCasa - 10</code>, pone <code>restante = 0</code> y ejecuta <code>break</code> (cancela el resto del avance y evita activar casas posteriores).</li>
+              </ul>
+            </li>
+            <li><code>restaurarDesdeEstado(estadoExterno)</code>: reconstruye el motor si el moderador recarga la página, restaurando secuencia de eventos e índice de pregunta para no repetir la actual.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- 4. SINCRONIZACIÓN Y FIREBASE -->
+    <section id="sincronizacion" class="bloque">
+      <h2 class="titulo-seccion"><span class="num-sec">4</span> Firebase y Gestión de Estado</h2>
+
+      <div class="card">
+        <h3>Estructura exacta del nodo <code>/partida</code> en Firebase</h3>
+        <pre>{
+  "partida": {
+    "meta": {
+      "version": 12,
+      "estado": "en_curso",
+      "numeroRonda": 3,
+      "turnoJugadorId": "j1",
+      "ganadorId": null,
+      "actualizadoEn": 1766467200000
+    },
+    "config": {
+      "puntosPorCasa": 100,
+      "totalCasas": 10,
+      "metaPosicion": 1000,
+      "maxErroresTurno": 3
+    },
+    "rondaActual": {
+      "preguntaId": "preg_03",
+      "texto": "¿Qué adornos se colocan en el árbol de Navidad?",
+      "abierta": true,
+      "turnoFinalizado": false,
+      "motivoFinTurno": null,
+      "respuestas": [
+        { "id": "r1", "texto": "Esferas", "puntos": 40, "revelada": true, "asignadaA": "j1" }
+      ],
+      "errores": { "j1": 1, "j2": 0 }
+    },
+    "jugadores": {
+      "j1": {
+        "id": "j1",
+        "nombre": "Jugador 1",
+        "color": "#d62828",
+        "posicion": 230,
+        "puntosTotales": 190,
+        "puntosRonda": 40,
+        "inventario": { "galletas": 1, "zanahorias": 0 },
+        "averia": { "activa": false, "aplicaEnRonda": null, "anuladaPorZanahoria": false },
+        "ultimoEncuentro": { "casa": 2, "tipo": "decoracion", "eventoId": "evt_9_...", "posicionResultante": 230 }
+      },
+      "j2": { "...": "..." }
+    },
+    "eventoEspecial": {
+      "activo": false,
+      "tipo": null,
+      "intensidad": 0,
+      "preguntaTormenta": null
+    },
+    "registroEventos": {
+      "evt_8_...": { "id": "evt_8_...", "secuencia": 8, "tipo": "movimiento", "jugadorId": "j1", "desde": 110, "hasta": 200 },
+      "evt_9_...": { "id": "evt_9_...", "secuencia": 9, "tipo": "encuentro_casa", "jugadorId": "j1", "casa": 2, "resultado": "decoracion" }
+    }
+  }
+}</pre>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3><code>js/firebase.js</code></h3>
+          <ul class="lista-pasos">
+            <li><strong>Detección inteligente:</strong> <code>estaFirebaseConfigurada()</code> comprueba que <code>apiKey</code> y <code>databaseURL</code> existan y no contengan valores plantilla.</li>
+            <li><strong>Carga dinámica por CDN:</strong> Importa <code>firebase-app.js</code> y <code>firebase-database.js</code> (v13.5.1) solo cuando Firebase está configurado, sin bundlers ni Node en producción.</li>
+            <li><strong>Escritura atómica:</strong> <code>publicarEstadoPartida()</code> usa <code>update(ref(dbFirebase), { partida: estadoCompartido })</code> para actualizar todo el árbol de forma coherente.</li>
+            <li><strong>Respaldo local:</strong> Si aún no se configuran las credenciales de Firebase, sincroniza pestañas del mismo navegador mediante <code>BroadcastChannel</code> y <code>localStorage</code>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><code>js/estado.js</code> (<code>GestorEstadoCliente</code>)</h3>
+          <ul class="lista-pasos">
+            <li>Conserva <code>estadoAnterior</code>, <code>estadoActual</code>, <code>ultimaVersionProcesada</code> y un <code>Set</code> llamado <code>idsEventosProcesados</code>.</li>
+            <li>En la primera instantánea devuelve <code>esInicial: true</code> con <code>eventosNuevos: []</code>.</li>
+            <li>Detecta reinicios de partida cuando la <code>version</code> disminuye o llega un evento <code>partida_iniciada</code>, limpiando el historial procesado para no ignorar la nueva partida.</li>
+            <li>Descarta instantáneas repetidas cuando coinciden versión y eventos.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. INTERFAZ Y ANIMACIONES -->
+    <section id="interfaz-animaciones" class="bloque">
+      <h2 class="titulo-seccion"><span class="num-sec">5</span> Interfaz, Escenario y Animaciones Locales</h2>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3><code>js/main.js</code> y <code>js/moderador.js</code></h3>
+          <ul class="lista-pasos">
+            <li><code>main.js</code> controla el menú de entrada, valida <code>CONTRASENA_MODERADOR</code> y administra la limpieza de listeners (<code>desuscribirPartida</code>, <code>desuscribirConexion</code>) y temporizadores al volver al menú.</li>
+            <li><code>ControladorModerador</code> organiza el panel en 5 pestañas: <strong>Partida</strong>, <strong>Preguntas</strong>, <strong>Jugadores</strong>, <strong>Premios y casas</strong> y <strong>Eventos especiales</strong>.</li>
+            <li>Sanitiza textos dinámicos con <code>escaparHTML()</code> para evitar inyección HTML si un JSON personalizado incluye caracteres especiales.</li>
+            <li>Muestra la <code>respuestaCorrecta</code> de las tormentas exclusivamente en la pestaña del moderador.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><code>js/participantes.js</code> (<code>ControladorParticipantes</code>)</h3>
+          <ul class="lista-pasos">
+            <li>Genera vectorialmente en SVG las <strong>10 casas</strong> con paletas alternadas, chimeneas nevadas, guirnaldas de luces y coronas navideñas.</li>
+            <li>Genera los <strong>2 trineos con sus propios renos</strong> en carriles paralelos (<code>carril-j1</code> rojo con nariz brillante y <code>carril-j2</code> verde esmeralda).</li>
+            <li>Mapea <code>posicion (0..1080)</code> a porcentaje horizontal <code>4%..96%</code> mediante <code>posicionAPorcentajeX()</code> para alinear cada trineo con la puerta de cada casa.</li>
+            <li>Mantiene el marcador total fijo en la parte superior y la ventana navideña de pregunta flotando sobre el cielo sin ocultar el pueblo ni los trineos.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><code>js/animaciones.js</code>: Nieve en Canvas y Cola Secuencial</h3>
+        <div class="grid-2">
+          <div>
+            <h4><code>SistemaNieveCanvas</code></h4>
+            <ul class="lista-pasos">
+              <li>Pre-asigna hasta <code>320</code> partículas y ajusta la densidad activa, velocidad vertical, viento horizontal, tamaño y la variable CSS <code>--tormenta-opacidad</code>.</li>
+              <li>Usa interpolación lineal (<code>dt * 1.15</code>) cada fotograma para que al comenzar y terminar la tormenta la nevada cambie <strong>gradualmente</strong>.</li>
+              <li>Limita el <code>devicePixelRatio</code> a máximo <code>2</code> para conservar fluidez en teléfonos de alta densidad.</li>
+            </ul>
+          </div>
+          <div>
+            <h4><code>MotorAnimacionesEscenario</code></h4>
+            <ul class="lista-pasos">
+              <li>Procesa <code>eventosNuevos</code> en una cola asíncrona secuencial con <code>_tokenCancelacion</code> para abortar limpiamente si el usuario sale al menú o se reinicia la partida.</li>
+              <li>Interpola el desplazamiento del trineo con <code>easeInOutCubic</code> y aplica clases CSS de galope, retroceso, sacudida por avería, escudo verde y salto de victoria.</li>
+              <li>Al recibir <code>encuentro_casa</code> con resultado <code>luces</code>, añade <code>.casa--iluminada</code> para encender en amarillo brillante las ventanas de esa casa exacta.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. REGLAS Y MANUAL DE USO -->
+    <section id="flujo-juego" class="bloque">
+      <h2 class="titulo-seccion"><span class="num-sec">6</span> Reglas Completas y Manual de Uso</h2>
+
+      <div class="card">
+        <h3>Dinámica de una partida</h3>
+        <ol class="lista-pasos">
+          <li><strong>Rondas y turnos:</strong> Cada ronda consta de un turno de un solo jugador. El moderador revela las respuestas acertadas presencialmente para sumar a <code>puntosRonda</code>.</li>
+          <li><strong>Límite de 3 errores:</strong> Cada fallo se registra con el botón <em>Registrar error (X)</em>. Al 3er error el turno finaliza; ya no se pueden puntuar más respuestas en esa ronda (aunque se pueden revelar las restantes sin puntuar para mostrarlas).</li>
+          <li><strong>Cierre de ronda y avance:</strong> Al pulsar <em>Sumar puntos y cerrar ronda</em>, se aplican los modificadores activos (Galleta &times;2, Avería &times;0.5), se redondea a entero el avance, se suman los puntos base a <code>puntosTotales</code> y el trineo avanza resolviendo cada casa alcanzada.</li>
+          <li><strong>Condición de victoria:</strong> Gana el primer jugador cuya posición final supere <code>1000</code> (<code>posicion &gt; 1000</code>) después de resolver la Casa 10. Si en la Casa 10 salen <em>Luces encendidas</em> y retrocede a <code>990</code>, no gana todavía.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h3>Premios, contratiempos y eventos especiales</h3>
+        <div class="tabla-wrap">
+          <table>
+            <thead>
+              <tr><th>Elemento</th><th>Origen</th><th>Efecto exacto</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Galleta</strong></td><td>Casa aleatoria</td><td>Duplica (&times;2) los puntos de avance en la siguiente ronda que juegue ese jugador. Máximo 1 consumida por ronda (nunca &times;4).</td></tr>
+              <tr><td><strong>Zanahoria</strong></td><td>Casa aleatoria</td><td>Escudo único (no se acumula, máx. 1). Se consume automáticamente para anular una Avería entrante.</td></tr>
+              <tr><td><strong>Decoración navideña</strong></td><td>Casa aleatoria</td><td>Otorga <code>+20</code> puntos de avance inmediatos en ese mismo movimiento.</td></tr>
+              <tr><td><strong>Luces encendidas</strong></td><td>Casa aleatoria</td><td>Retrocede a <code>posCasa - 10</code> y <strong>cancela todo el avance restante</strong> de esa jugada sin activar casas adelante.</td></tr>
+              <tr><td><strong>Avería</strong></td><td>Sugerencia aceptada</td><td>Aplica al jugador que tiene el turno en la ronda actual antes de sumar sus puntos: obtiene la mitad de puntos (redondeado a entero) al cerrar la ronda.</td></tr>
+              <tr><td><strong>Tormenta de nieve</strong></td><td>Sugerencia aceptada</td><td>Pausa la ronda normal. Ambos jugadores colaboran en 1 pregunta especial (el moderador ve la respuesta correcta). Si fallan, ambos retroceden <code>Math.round(50 &times; intensidad)</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FIREBASE Y GITHUB PAGES -->
+    <section id="firebase-github" class="bloque">
+      <h2 class="titulo-seccion"><span class="num-sec">7</span> Guía: Conectar Firebase y Subir a GitHub Pages</h2>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Paso 1: Configurar Firebase Realtime Database</h3>
+          <ol class="lista-pasos">
+            <li>Crea un proyecto en <strong>Firebase Console</strong>.</li>
+            <li>Ve a <strong>Compilación &rarr; Realtime Database &rarr; Crear base de datos</strong> (modo de prueba).</li>
+            <li>Copia la URL superior del árbol de datos (ej. <code>https://tu-proyecto-default-rtdb.firebaseio.com</code> o <code>.firebasedatabase.app</code>).</li>
+            <li>Ve a <strong>Configuración del proyecto &rarr; Tus apps &rarr; Web (&lt;/&gt;)</strong> y copia <code>firebaseConfig</code>.</li>
+            <li>Pega esas credenciales en <code>js/config.js</code> dentro de <code>FIREBASE_CONFIG</code>, verificando que <strong>no falte <code>databaseURL</code></strong>.</li>
+            <li>En <strong>Realtime Database &rarr; Reglas</strong> asegúrate de tener:
+              <pre>{
+  "rules": {
+    "partida": {
+      ".read": true,
+      ".write": true
+    }
+  }
+}</pre>
+            </li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h3>Paso 2: Publicar y re-desplegar en GitHub Pages</h3>
+          <ol class="lista-pasos">
+            <li>Crea un repositorio público en GitHub y sube toda la carpeta dejando <code>index.html</code> en la raíz.</li>
+            <li>Ve a <strong>Settings &rarr; Pages</strong>, elige <strong>Deploy from a branch</strong>, rama <code>main</code> y carpeta <code>/ (root)</code>.</li>
+            <li>Espera a que la pestaña <strong>Actions</strong> muestre el flujo <code>pages build and deployment</code> en verde.</li>
+            <li>Abre <code>https://TU_USUARIO.github.io/TU_REPOSITORIO/</code> en el dispositivo del moderador y en los de los participantes.</li>
+            <li><strong>Para hacer otro deploy</strong> tras editar <code>js/config.js</code> u otro archivo: reemplaza el archivo en GitHub o ejecuta <code>git add .</code>, <code>git commit -m "..."</code> y <code>git push</code>, y recarga la web con <code>Ctrl + Shift + R</code>.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. JSON PREGUNTAS -->
+    <section id="json-preguntas" class="bloque">
+      <h2 class="titulo-seccion"><span class="num-sec">8</span> Personalización de Preguntas con Archivo JSON</h2>
+      <div class="card">
+        <p>
+          Desde la pestaña <strong>Preguntas</strong> del panel del moderador puedes descargar la plantilla vigente o
+          importar un archivo <code>.json</code> propio. El validador <code>validarBancoPreguntasJSON()</code> exige exactamente
+          las claves <code>preguntasNormales</code> y <code>preguntasTormenta</code>:
+        </p>
+        <pre>{
+  "preguntasNormales": [
+    {
+      "id": "preg_01",
+      "texto": "¿Qué cosas relacionamos con la Navidad?",
+      "respuestas": [
+        { "id": "r1", "texto": "Regalos", "puntos": 35 },
+        { "id": "r2", "texto": "Árbol de Navidad", "puntos": 25 },
+        { "id": "r3", "texto": "Cena familiar", "puntos": 20 }
+      ]
+    }
+  ],
+  "preguntasTormenta": [
+    {
+      "id": "tor_01",
+      "texto": "¿Cómo se llama el reno de la nariz roja?",
+      "respuestaCorrecta": "Rodolfo"
+    }
+  ]
+}</pre>
+      </div>
+    </section>
+
+    <!-- 9. CONSIDERACIONES DEL PROYECTO -->
+    <section id="consideraciones" class="bloque">
+      <h2 class="titulo-seccion"><span class="num-sec">9</span> Consideraciones Técnicas, Seguridad y Limitaciones</h2>
+
+      <div class="card">
+        <div class="aviso alerta">
+          <strong>Seguridad de la contraseña en el navegador:</strong>
+          <p style="margin: 0.35rem 0 0;">
+            La contraseña definida en <code>CONFIG.CONTRASENA_MODERADOR</code> protege únicamente la interfaz de usuario
+            contra clics accidentales. Dado que GitHub Pages aloja código estático público, cualquier persona con conocimientos
+            técnicos podría inspeccionar <code>js/config.js</code> o escribir en la base de datos si las reglas RTDB tienen
+            <code>".write": true</code>. Si necesitas seguridad real en servidor, habilita <strong>Firebase Authentication</strong>
+            para el moderador y cambia la regla de escritura a <code>"auth != null &amp;&amp; auth.uid === 'UID_DEL_MODERADOR'"</code>.
+          </p>
+        </div>
+
+        <ul class="lista-pasos">
+          <li><strong>No abrir <code>index.html</code> con doble clic (<code>file://</code>):</strong> Los navegadores bloquean las importaciones de ES Modules (<code>&lt;script type="module"&gt;</code>) fuera de HTTP/HTTPS. En local utiliza Live Server, <code>python -m http.server 8080</code> o <code>npx serve</code>.</li>
+          <li><strong>Historial acotado en Firebase:</strong> <code>MAX_EVENTOS_HISTORIAL = 40</code> poda automáticamente los eventos más antiguos en <code>registroEventos</code> para evitar que la base de datos crezca indefinidamente.</li>
+          <li><strong>Avances siempre enteros:</strong> Se aplicó <code>Math.round()</code> tanto al aplicar averías (&times;0.5) como en tormentas (<code>50 &times; intensidad</code>) para evitar decimales en posiciones y marcadores.</li>
+          <li><strong>Independencia de casas:</strong> No se persiste ningún arreglo de premios por casa; dos llegadas a la misma casa siempre se sortean de nuevo de manera independiente.</li>
+          <li><strong>Adaptabilidad móvil:</strong> En pantallas menores a <code>1020px</code>, el recorrido habilita scroll horizontal suave y <code>MotorAnimacionesEscenario</code> centra automáticamente la vista sobre el trineo en movimiento.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 10. PRUEBAS -->
+    <section id="pruebas" class="bloque">
+      <h2 class="titulo-seccion"><span class="num-sec">10</span> Pruebas Automatizadas del Proyecto</h2>
+      <div class="card">
+        <p>
+          La carpeta <code>tests/</code> contiene 10 pruebas automatizadas en <code>tests/pruebas-nucleo.js</code> que validan
+          reglas de negocio y casos límite sin requerir dependencias externas:
+        </p>
+        <ul class="lista-pasos">
+          <li>No doble puntuación, fin de turno al 3er error y opción de revelar sin puntos.</li>
+          <li>Redondeo entero en averías sobre puntos impares y en retrocesos de tormenta.</li>
+          <li>Travesía ordenada de múltiples casas con Decoración (+20 inmediato) y corte total por Luces encendidas.</li>
+          <li>No acumulación de Zanahorias, bloqueo automático de Avería, tope de 1 Galleta por ronda y compensación Galleta + Avería.</li>
+          <li>Bloqueo de eventos simultáneos, pausa durante tormenta y límite inferior en posición <code>0</code>.</li>
+          <li>Victoria estrictamente al superar <code>1000</code> (fallando si Luces encendidas retrocede en Casa 10).</li>
+          <li>Validación JSON y comportamiento de <code>GestorEstadoCliente</code> ante primera conexión, duplicados y reinicios.</li>
+        </ul>
+        <p>
+          <strong>Cómo ejecutarlas:</strong> Con Node.js mediante <code>node tests/pruebas.mjs</code> (o <code>npm test</code>),
+          o abriendo <code>http://localhost:8080/tests/pruebas.html</code> en el navegador.
+        </p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
