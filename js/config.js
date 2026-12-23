@@ -43,11 +43,11 @@ export const CONFIG = Object.freeze({
  * Credenciales públicas de Firebase Realtime Database.
  */
 export const FIREBASE_CONFIG = {
-  apiKey: 'TU_API_KEY',
-  authDomain: 'TU_PROYECTO.firebaseapp.com',
-  databaseURL: 'https://TU_PROYECTO-default-rtdb.firebaseio.com',
-  projectId: 'TU_PROYECTO',
-  storageBucket: 'TU_PROYECTO.appspot.com',
-  messagingSenderId: 'TU_SENDER_ID',
-  appId: 'TU_APP_ID'
+  apiKey: "AIzaSyDGcgJd9Q6e449COr6covfiTzbn3iwZvsA",
+  authDomain: "juegonavidad-d6cf7.firebaseapp.com",
+  databaseURL: "https://juegonavidad-d6cf7-default-rtdb.firebaseio.com",
+  projectId: "juegonavidad-d6cf7",
+  storageBucket: "juegonavidad-d6cf7.firebasestorage.app",
+  messagingSenderId: "1090898968737",
+  appId: "1:1090898968737:web:c67398be3bfae5469630e0"
 };
