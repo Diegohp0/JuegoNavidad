@@ -40,6 +40,9 @@ import {
   ProgramadorSugerencias
 } from './eventos.js';
 
+// Cambia este número (1, 2, 3...) para iniciar o reiniciar directamente en la pregunta n
+const PREGUNTA_INICIAL = 1;
+
 export class MotorPartida {
   constructor({
     config = CONFIG,
@@ -52,7 +55,7 @@ export class MotorPartida {
     this.onCambioEstado = onCambioEstado;
 
     this.bancoPreguntas = validarBancoPreguntasJSON(bancoPreguntas);
-    this._indicePreguntaNormal = 0;
+    this._indicePreguntaNormal = Math.max(0, PREGUNTA_INICIAL - 1);
     this._indicePreguntaTormenta = 0;
     this._secuenciaEvento = 0;
 
@@ -238,7 +241,7 @@ export class MotorPartida {
   }
 
   reiniciarPartida() {
-    this._indicePreguntaNormal = 0;
+    this._indicePreguntaNormal = Math.max(0, PREGUNTA_INICIAL - 1);
     this._indicePreguntaTormenta = 0;
     this._secuenciaEvento = 0;
     this.estado = this._crearEstadoInicial();
@@ -272,7 +275,7 @@ export class MotorPartida {
   cargarBancoPreguntas(datosJSON, { cargarPreguntaActual = false } = {}) {
     const validado = validarBancoPreguntasJSON(datosJSON);
     this.bancoPreguntas = validado;
-    this._indicePreguntaNormal = 0;
+    this._indicePreguntaNormal = Math.max(0, PREGUNTA_INICIAL - 1);
     this._indicePreguntaTormenta = 0;
 
     if (cargarPreguntaActual) {
@@ -291,10 +294,13 @@ export class MotorPartida {
     this._asegurarPartidaEnCurso();
     this._asegurarSinTormentaActiva();
 
-    const encontrada = this.bancoPreguntas.preguntasNormales.find((p) => p.id === preguntaId);
-    if (!encontrada) {
+    const indice = this.bancoPreguntas.preguntasNormales.findIndex((p) => p.id === preguntaId);
+    if (indice === -1) {
       throw new Error(`No se encontró la pregunta con id "${preguntaId}".`);
     }
+
+    const encontrada = this.bancoPreguntas.preguntasNormales[indice];
+    this._indicePreguntaNormal = indice + 1;
 
     this.estado.rondaActual = crearEstadoRonda(encontrada);
     this.estado.jugadores[this.estado.meta.turnoJugadorId].puntosRonda = 0;
