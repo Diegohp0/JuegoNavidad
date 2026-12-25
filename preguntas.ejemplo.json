@@ -1,22 +1,3256 @@
 {
   "preguntasNormales": [
     {
-      "id": "preg_custom_01",
-      "texto": "¿Qué regalos son populares para intercambios navideños?",
+      "id": "preg_01",
+      "texto": "Menciona algo que puede aparecer en un nacimiento.",
       "respuestas": [
-        { "id": "r1", "texto": "Taza o termo", "puntos": 35 },
-        { "id": "r2", "texto": "Chocolates o dulces", "puntos": 25 },
-        { "id": "r3", "texto": "Bufanda o calcetines", "puntos": 20 },
-        { "id": "r4", "texto": "Velas aromáticas", "puntos": 12 },
-        { "id": "r5", "texto": "Tarjeta de regalo", "puntos": 8 }
+        {
+          "id": "r1",
+          "texto": "Niño Dios",
+          "puntos": 28
+        },
+        {
+          "id": "r2",
+          "texto": "Virgen María",
+          "puntos": 24
+        },
+        {
+          "id": "r3",
+          "texto": "San José",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Reyes Magos",
+          "puntos": 16
+        },
+        {
+          "id": "r5",
+          "texto": "Pastores",
+          "puntos": 12
+        }
+      ]
+    },
+    {
+      "id": "preg_02",
+      "texto": "Menciona algo relacionado con los Reyes Magos.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Regalos o juguetes",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Rosca de Reyes",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Camello",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Estrella de Belén",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Carta",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_03",
+      "texto": "Menciona algo que se acostumbra hacer durante una posada en Jalisco.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Romper la piñata",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Pedir posada",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Tomar ponche",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Repartir bolos o aguinaldos",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Cantar la letanía",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_04",
+      "texto": "Menciona un elemento representativo de la historia o cultura de Jalisco.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Tequila",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Mariachi",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Torta ahogada",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Charrería",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Hospicio Cabañas",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_05",
+      "texto": "Menciona un actor o actriz de telenovelas mexicanas.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Thalía",
+          "puntos": 28
+        },
+        {
+          "id": "r2",
+          "texto": "Fernando Colunga",
+          "puntos": 24
+        },
+        {
+          "id": "r3",
+          "texto": "Verónica Castro",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Victoria Ruffo",
+          "puntos": 16
+        },
+        {
+          "id": "r5",
+          "texto": "Lucero",
+          "puntos": 12
+        }
+      ]
+    },
+    {
+      "id": "preg_06",
+      "texto": "Menciona una actividad para hacer en familia en las vacaciones navideñas.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Ver películas",
+          "puntos": 28
+        },
+        {
+          "id": "r2",
+          "texto": "Visitar familiares",
+          "puntos": 24
+        },
+        {
+          "id": "r3",
+          "texto": "Cocinar",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Decorar la casa",
+          "puntos": 16
+        },
+        {
+          "id": "r5",
+          "texto": "Jugar juegos de mesa",
+          "puntos": 12
+        }
+      ]
+    },
+    {
+      "id": "preg_07",
+      "texto": "Menciona algo que un futbolista pueda hacer durante un partido.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Meter gol",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Dar un pase",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Cobrar un penal",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Cabecear",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Barrerse",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_08",
+      "texto": "Menciona un juguete popular entre los niños.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Muñeca",
+          "puntos": 28
+        },
+        {
+          "id": "r2",
+          "texto": "Carritos",
+          "puntos": 24
+        },
+        {
+          "id": "r3",
+          "texto": "Trompo",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Canicas",
+          "puntos": 16
+        },
+        {
+          "id": "r5",
+          "texto": "Yoyo",
+          "puntos": 12
+        }
+      ]
+    },
+    {
+      "id": "preg_09",
+      "texto": "Menciona un matemático famoso.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Pitágoras",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Newton",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Euler",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "Gauss",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Euclides",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_10",
+      "texto": "Menciona un programa de televisión mexicano que no sea telenovela.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "El Chavo del 8",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "La rosa de Guadalupe",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "100 mexicanos dijeron",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "En familia con Chabelo",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Otro rollo",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_11",
+      "texto": "Menciona un material que pueda utilizar un escultor.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Barro o arcilla",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Mármol",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Madera",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Bronce",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Cantera",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_12",
+      "texto": "Menciona una novela famosa.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Don Quijote de la Mancha",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Cien años de soledad",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Pedro Páramo",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "El principito",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Los miserables",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_13",
+      "texto": "Menciona una forma de participación ciudadana.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Votar",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Participar en consultas",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Ser funcionario de casilla",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "Manifestarse pacíficamente",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Presentar una iniciativa ciudadana",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_14",
+      "texto": "Menciona un personaje histórico que haya gobernado un imperio.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Napoleón Bonaparte",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Moctezuma",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Alejandro Magno",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Gengis Kan",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Augusto",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_15",
+      "texto": "Menciona un científico famoso.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Albert Einstein",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Isaac Newton",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Marie Curie",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "Nikola Tesla",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Stephen Hawking",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_16",
+      "texto": "Menciona algo o alguien que ayude a Santa Claus a entregar los regalos.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Renos",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Duendes",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Trineo",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "Costal",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Mamá Claus",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_17",
+      "texto": "Menciona una fruta que se utilice para preparar agua fresca.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Limón",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Sandía",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Tamarindo",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Mango",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Guayaba",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_18",
+      "texto": "Menciona algo que se suele llevar a una posada.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Piñata",
+          "puntos": 28
+        },
+        {
+          "id": "r2",
+          "texto": "Comida",
+          "puntos": 24
+        },
+        {
+          "id": "r3",
+          "texto": "Ponche o bebida",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Bolos o dulces",
+          "puntos": 16
+        },
+        {
+          "id": "r5",
+          "texto": "Fruta",
+          "puntos": 12
+        }
+      ]
+    },
+    {
+      "id": "preg_19",
+      "texto": "Menciona algo que se acostumbra hacer en Nochebuena.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Cenar en familia",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Intercambiar regalos",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Arrullar al Niño Dios",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "Darse el abrazo de Navidad",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Ir a Misa de Gallo",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_20",
+      "texto": "Menciona un juego de mesa.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Lotería",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Turista o Monopoly",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Ajedrez",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Serpientes y escaleras",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Damas chinas",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_21",
+      "texto": "Menciona una película en la que aparezcan dinosaurios.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Jurassic Park",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Jurassic World",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Pie pequeño",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "La era de hielo 3",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Un gran dinosaurio",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_22",
+      "texto": "Menciona algo que se pueda utilizar para rellenar un pavo.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Carne molida",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Manzana",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Nueces",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Pasas",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Verduras",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_23",
+      "texto": "Menciona un color común en las decoraciones navideñas.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Rojo",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Verde",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Dorado",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "Blanco",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Plateado",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_24",
+      "texto": "Menciona un personaje literario conocido.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Don Quijote",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Harry Potter",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Sherlock Holmes",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Drácula",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Romeo",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_25",
+      "texto": "Menciona una institución del gobierno mexicano.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "IMSS",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "SEP",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "SAT",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Secretaría de Salud",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Suprema Corte de Justicia de la Nación",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_26",
+      "texto": "Menciona una unidad de medida utilizada en física.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Metro",
+          "puntos": 28
+        },
+        {
+          "id": "r2",
+          "texto": "Newton",
+          "puntos": 24
+        },
+        {
+          "id": "r3",
+          "texto": "Kilogramo",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Segundo",
+          "puntos": 16
+        },
+        {
+          "id": "r5",
+          "texto": "Joule",
+          "puntos": 12
+        }
+      ]
+    },
+    {
+      "id": "preg_27",
+      "texto": "Menciona un personaje que lleve regalos en las celebraciones navideñas de algún país.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Santa Claus o Papá Noel",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Reyes Magos",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Niño Dios",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "San Nicolás",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "La Befana",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_28",
+      "texto": "Menciona un actor o actriz mexicano de cine.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Pedro Infante",
+          "puntos": 28
+        },
+        {
+          "id": "r2",
+          "texto": "Eugenio Derbez",
+          "puntos": 24
+        },
+        {
+          "id": "r3",
+          "texto": "Salma Hayek",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Gael García Bernal",
+          "puntos": 16
+        },
+        {
+          "id": "r5",
+          "texto": "Diego Luna",
+          "puntos": 12
+        }
+      ]
+    },
+    {
+      "id": "preg_29",
+      "texto": "Menciona un tipo de número que tenga un nombre particular.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Primo",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Natural",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Entero",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Irracional",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Complejo",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_30",
+      "texto": "Menciona un motivo por el que alguien podría recibir un regalo en diciembre.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Navidad",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Intercambio",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Cumpleaños",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "Rifa",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Aniversario",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_31",
+      "texto": "Menciona un género musical.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Banda",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Reguetón",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Pop",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Rock",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Ranchera",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_32",
+      "texto": "Menciona un fenómeno físico que se pueda observar en la naturaleza.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Arcoíris",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Rayo",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Eco",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Aurora boreal",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Refracción de la luz",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_33",
+      "texto": "Menciona una canción navideña.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Los peces en el río",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Noche de paz",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Mi burrito sabanero",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Campana sobre campana",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Blanca Navidad",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_34",
+      "texto": "Menciona un personaje importante de la Independencia de México.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Miguel Hidalgo",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "José María Morelos",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Josefa Ortiz",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "Ignacio Allende",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Vicente Guerrero",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_35",
+      "texto": "Menciona una estructura que forme parte de una célula.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Núcleo",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Mitocondria",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Membrana celular",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Citoplasma",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Ribosoma",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_36",
+      "texto": "Menciona un ingrediente del ponche navideño mexicano.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Tejocote",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Guayaba",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Caña",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Canela",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Manzana",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_37",
+      "texto": "Menciona una obra de arte famosa.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "La Mona Lisa",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "La noche estrellada",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "La última cena",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "El David",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "El grito",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_38",
+      "texto": "Menciona una película relacionada con la Navidad.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Mi pobre angelito",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "El Grinch",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "El expreso polar",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "El extraño mundo de Jack",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Klaus",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_39",
+      "texto": "Menciona algo que se coloca en un árbol de Navidad.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Esferas",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Luces",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Estrella",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "Escarcha o guirnaldas",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Moños o listones",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_40",
+      "texto": "Menciona algo que se podría encontrar debajo del árbol de Navidad.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Regalos envueltos",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Juguetes",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Nacimiento",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "Ropa",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Zapatos",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_41",
+      "texto": "Menciona un personaje relacionado con la Navidad.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Santa Claus",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Niño Dios",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Reyes Magos",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "El Grinch",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Rodolfo el reno",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_42",
+      "texto": "Menciona algo que pueda ser diferente entre la Navidad de México y la de otro país.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "La comida",
+          "puntos": 28
+        },
+        {
+          "id": "r2",
+          "texto": "El clima",
+          "puntos": 24
+        },
+        {
+          "id": "r3",
+          "texto": "Las decoraciones",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Quién trae los regalos",
+          "puntos": 16
+        },
+        {
+          "id": "r5",
+          "texto": "Las fechas de celebración",
+          "puntos": 12
+        }
+      ]
+    },
+    {
+      "id": "preg_43",
+      "texto": "Menciona un escritor mexicano.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Octavio Paz",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Juan Rulfo",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Sor Juana Inés de la Cruz",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Carlos Fuentes",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Juan José Arreola",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_44",
+      "texto": "Menciona una telenovela mexicana.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "La usurpadora",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "María la del barrio",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Rebelde",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Rubí",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Teresa",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_45",
+      "texto": "Menciona un medio de transporte para viajar entre ciudades.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Camión o autobús",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Automóvil",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Avión",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "Tren",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Motocicleta",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_46",
+      "texto": "Menciona algo que se podría visitar durante unas vacaciones.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Playa",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Pueblo Mágico",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Museo",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "Zona arqueológica",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Parque de diversiones",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_47",
+      "texto": "Menciona una constante matemática famosa.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "π (pi)",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "e (número de Euler)",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "φ (número áureo)",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "√2 (constante de Pitágoras)",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "i (unidad imaginaria)",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_48",
+      "texto": "Menciona un documento oficial que se pueda necesitar durante la vida.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Acta de nacimiento",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Credencial para votar (INE)",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "CURP",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Pasaporte",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Licencia de conducir",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_49",
+      "texto": "Menciona un cantante o grupo que haya interpretado música navideña.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Luis Miguel",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Mariah Carey",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Tatiana",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "Michael Bublé",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "José Feliciano",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_50",
+      "texto": "Menciona un dulce que se pueda repartir en una posada.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Colaciones",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Caramelos",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Paletas",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "Chocolates",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Bombones",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_51",
+      "texto": "Menciona un género cinematográfico.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Terror",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Comedia",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Acción",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Romance",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Ciencia ficción",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_52",
+      "texto": "Menciona algo que normalmente se encuentra en una cocina.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Estufa",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Refrigerador",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Platos",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Licuadora",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Sartén",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_53",
+      "texto": "Menciona una película en la que aparezca Santa Claus.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Santa Cláusula",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "El expreso polar",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Crónicas de Navidad",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Klaus",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Milagro en la calle 34",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_54",
+      "texto": "Menciona una civilización antigua.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Egipcia",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Maya",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Romana",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Griega",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Mesopotámica",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_55",
+      "texto": "Menciona un país que tenga alguna tradición navideña conocida.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "México",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Estados Unidos",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Alemania",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "España",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Italia",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_56",
+      "texto": "Menciona una guarnición que acompañe una cena navideña.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Ensalada de manzana",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Espagueti",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Puré de papa",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Arroz",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Verduras",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_57",
+      "texto": "Menciona una disciplina artística.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Pintura",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Danza",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Música",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Escultura",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Teatro",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_58",
+      "texto": "Menciona algo que se pueda preparar con maíz.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Tortillas",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Tamales",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Pozole",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "Esquites",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Atole",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_59",
+      "texto": "Menciona un regalo que un niño podría pedir en Navidad.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Bicicleta",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Videojuegos",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Muñeca",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Carritos",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Patines",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_60",
+      "texto": "Menciona un elemento químico de la tabla periódica.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Oxígeno",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Hidrógeno",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Carbono",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Oro",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Hierro",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_61",
+      "texto": "Menciona un platillo que podría servirse en una cena navideña mexicana.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Pavo",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Pierna",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Pozole",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Tamales",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Lomo",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_62",
+      "texto": "Menciona un animal que se suele tener como mascota.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Perro",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Gato",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Pez",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "Perico",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Tortuga",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_63",
+      "texto": "Menciona un cargo público que exista en México.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Presidente de la República",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Gobernador",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Presidente municipal",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Diputado",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Senador",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_64",
+      "texto": "Menciona un deporte de los Juegos Olímpicos.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Natación",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Atletismo",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Gimnasia",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Clavados",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Boxeo",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_65",
+      "texto": "Menciona una palabra esdrújula.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Música",
+          "puntos": 28
+        },
+        {
+          "id": "r2",
+          "texto": "Pájaro",
+          "puntos": 24
+        },
+        {
+          "id": "r3",
+          "texto": "Teléfono",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Lámpara",
+          "puntos": 16
+        },
+        {
+          "id": "r5",
+          "texto": "Brújula",
+          "puntos": 12
+        }
+      ]
+    },
+    {
+      "id": "preg_66",
+      "texto": "Menciona algo que una persona suele llevar cuando sale de casa.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Celular",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Llaves",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Cartera o dinero",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "Bolsa o mochila",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Lentes",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_67",
+      "texto": "Menciona un personaje de caricatura que tenga superpoderes.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Goku",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Superman",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Las Chicas Superpoderosas",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Ladybug",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Ben 10",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_68",
+      "texto": "Menciona un animal que viva en el océano.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Tiburón",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Ballena",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Delfín",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Pulpo",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Tortuga marina",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_69",
+      "texto": "Menciona un derecho humano.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Educación",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Salud",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Libertad de expresión",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Vida",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Igualdad",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_70",
+      "texto": "Menciona una misión o programa de exploración espacial.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Apolo",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Artemis",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Voyager",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "Sputnik",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Mars 2020 (Perseverance)",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_71",
+      "texto": "Menciona una institución relacionada con la protección de derechos en México.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "CNDH",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Comisión Estatal de Derechos Humanos Jalisco",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "DIF",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "PROFECO",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "CONAPRED",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_72",
+      "texto": "Menciona un instrumento que pueda escucharse en un villancico.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Campanas",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Pandero",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Guitarra",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Piano",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Tambor",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_73",
+      "texto": "Menciona una película animada de Disney o Pixar.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Toy Story",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Coco",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "El rey león",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Buscando a Nemo",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Intensamente",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_74",
+      "texto": "Menciona una constelación.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Orión",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Osa Mayor",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Osa Menor",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Escorpio",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Casiopea",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_75",
+      "texto": "Menciona algo que se suele hacer antes de entregar un regalo.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Envolverlo",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Ponerle un moño",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Ponerle tarjeta o nombre",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "Quitarle el precio",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Esconderlo",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_76",
+      "texto": "Menciona un ingrediente que se pueda encontrar en una pizza.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Queso",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Pepperoni",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Jamón",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "Champiñones",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Piña",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_77",
+      "texto": "Menciona un videojuego conocido.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Mario Bros.",
+          "puntos": 28
+        },
+        {
+          "id": "r2",
+          "texto": "Free Fire",
+          "puntos": 24
+        },
+        {
+          "id": "r3",
+          "texto": "Minecraft",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Fortnite",
+          "puntos": 16
+        },
+        {
+          "id": "r5",
+          "texto": "Roblox",
+          "puntos": 12
+        }
+      ]
+    },
+    {
+      "id": "preg_78",
+      "texto": "Menciona una figura literaria.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Metáfora",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Hipérbole",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Comparación o símil",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Personificación",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Anáfora",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_79",
+      "texto": "Menciona algo que suele salir mal en las películas navideñas.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Se pierde un regalo",
+          "puntos": 28
+        },
+        {
+          "id": "r2",
+          "texto": "Se arruina la cena",
+          "puntos": 24
+        },
+        {
+          "id": "r3",
+          "texto": "Se cancela un viaje",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Se cae o se quema el árbol",
+          "puntos": 16
+        },
+        {
+          "id": "r5",
+          "texto": "Se va la luz",
+          "puntos": 12
+        }
+      ]
+    },
+    {
+      "id": "preg_80",
+      "texto": "Menciona un instrumento musical de cuerda.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Guitarra",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Violín",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Arpa",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "Bajo",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Violonchelo",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_81",
+      "texto": "Menciona una cultura prehispánica que haya existido en el territorio mexicano.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Mexica (azteca)",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Maya",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Olmeca",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "Zapoteca",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Tolteca",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_82",
+      "texto": "Menciona una caricatura en la que aparezcan animales que hablan.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Bob Esponja",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Looney Tunes",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Peppa Pig",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Scooby-Doo",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Mickey Mouse",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_83",
+      "texto": "Menciona una palabra que lleve o no tilde diacrítica según su significado.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Tú / tu",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Él / el",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Sí / si",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Más / mas",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Té / te",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_84",
+      "texto": "Menciona una revolución histórica.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Revolución mexicana",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Revolución francesa",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Revolución industrial",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "Revolución rusa",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Revolución cubana",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_85",
+      "texto": "Menciona una corriente o movimiento artístico.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Surrealismo",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Cubismo",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Barroco",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Impresionismo",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Muralismo",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_86",
+      "texto": "Menciona un museo mexicano.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Museo Nacional de Antropología",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Museo Cabañas",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Museo Frida Kahlo",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "Museo Soumaya",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Museo Regional de Guadalajara",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_87",
+      "texto": "Menciona algo que se pueda comer o tomar en una tarde fría de diciembre.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Chocolate caliente",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Ponche",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Buñuelos",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Tamales",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Pan dulce",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_88",
+      "texto": "Menciona una rama de las matemáticas.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Álgebra",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Geometría",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Aritmética",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Cálculo",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Estadística",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_89",
+      "texto": "Menciona una película del Cine de Oro mexicano.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Nosotros los pobres",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Ahí está el detalle",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Allá en el Rancho Grande",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "María Candelaria",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Los olvidados",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_90",
+      "texto": "Menciona una danza tradicional mexicana.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Jarabe tapatío",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Danza de los viejitos",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Danza del venado",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Huapango",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Jarana yucateca",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_91",
+      "texto": "Menciona una palabra con una letra que no se pronuncie.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Huevo",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Hielo",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Queso",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Zanahoria",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Hacer",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_92",
+      "texto": "Menciona un cantante mexicano.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Vicente Fernández",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Luis Miguel",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Juan Gabriel",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Alejandro Fernández",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "José José",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_93",
+      "texto": "Menciona un estado de México que tenga playa.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Jalisco",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Nayarit",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Quintana Roo",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Guerrero",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Sinaloa",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_94",
+      "texto": "Menciona un órgano del cuerpo humano.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Corazón",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Cerebro",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Pulmón",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "Hígado",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Riñón",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_95",
+      "texto": "Menciona una tarea doméstica que se haga regularmente.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Barrer",
+          "puntos": 28
+        },
+        {
+          "id": "r2",
+          "texto": "Lavar trastes",
+          "puntos": 24
+        },
+        {
+          "id": "r3",
+          "texto": "Trapear",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Lavar ropa",
+          "puntos": 16
+        },
+        {
+          "id": "r5",
+          "texto": "Tender la cama",
+          "puntos": 12
+        }
+      ]
+    },
+    {
+      "id": "preg_96",
+      "texto": "Menciona algo que se pueda regalar a un adulto en Navidad.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Ropa",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Perfume",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Zapatos",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Taza",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Chocolates",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_97",
+      "texto": "Menciona un deporte que se juegue con una pelota.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Fútbol",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Básquetbol",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Béisbol",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "Voleibol",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Tenis",
+          "puntos": 5
+        }
+      ]
+    },
+    {
+      "id": "preg_98",
+      "texto": "Menciona un pintor famoso.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Frida Kahlo",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Leonardo da Vinci",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Pablo Picasso",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Diego Rivera",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Vincent van Gogh",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_99",
+      "texto": "Menciona un objeto astronómico que no sea un planeta.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Estrella",
+          "puntos": 35
+        },
+        {
+          "id": "r2",
+          "texto": "Satélite natural (la Luna)",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Cometa",
+          "puntos": 20
+        },
+        {
+          "id": "r4",
+          "texto": "Asteroide",
+          "puntos": 12
+        },
+        {
+          "id": "r5",
+          "texto": "Galaxia",
+          "puntos": 8
+        }
+      ]
+    },
+    {
+      "id": "preg_100",
+      "texto": "Menciona un animal que tenga rayas.",
+      "respuestas": [
+        {
+          "id": "r1",
+          "texto": "Cebra",
+          "puntos": 45
+        },
+        {
+          "id": "r2",
+          "texto": "Tigre",
+          "puntos": 25
+        },
+        {
+          "id": "r3",
+          "texto": "Abeja",
+          "puntos": 15
+        },
+        {
+          "id": "r4",
+          "texto": "Zorrillo",
+          "puntos": 10
+        },
+        {
+          "id": "r5",
+          "texto": "Pez payaso",
+          "puntos": 5
+        }
       ]
     }
   ],
   "preguntasTormenta": [
     {
-      "id": "tor_custom_01",
-      "texto": "¿Qué bebida caliente mexicana lleva tejocote, guayaba, caña y canela?",
-      "respuestaCorrecta": "Ponche navideño"
+      "id": "tor_01",
+      "texto": "¿Cuál es el valor de π redondeado a cinco cifras decimales?",
+      "respuestaCorrecta": "3.14159"
+    },
+    {
+      "id": "tor_02",
+      "texto": "¿Cuál es el símbolo químico del oro?",
+      "respuestaCorrecta": "Au"
+    },
+    {
+      "id": "tor_03",
+      "texto": "¿En qué fecha fue promulgada la Constitución mexicana vigente?",
+      "respuestaCorrecta": "5 de febrero de 1917"
+    },
+    {
+      "id": "tor_04",
+      "texto": "¿En qué país existe la tradición de la Befana, que entrega regalos a los niños en la Epifanía?",
+      "respuestaCorrecta": "Italia"
+    },
+    {
+      "id": "tor_05",
+      "texto": "¿Cuál es el nombre científico de la planta conocida en México como nochebuena?",
+      "respuestaCorrecta": "Euphorbia pulcherrima"
+    },
+    {
+      "id": "tor_06",
+      "texto": "¿Cuál es la unidad de fuerza en el Sistema Internacional de Unidades?",
+      "respuestaCorrecta": "Newton (N)"
+    },
+    {
+      "id": "tor_07",
+      "texto": "¿Quién escribió Don Quijote de la Mancha?",
+      "respuestaCorrecta": "Miguel de Cervantes Saavedra"
+    },
+    {
+      "id": "tor_08",
+      "texto": "¿En qué fecha se celebra el Día de Reyes en México?",
+      "respuestaCorrecta": "6 de enero"
+    },
+    {
+      "id": "tor_09",
+      "texto": "¿Cuál es la capital del estado de Jalisco?",
+      "respuestaCorrecta": "Guadalajara"
+    },
+    {
+      "id": "tor_10",
+      "texto": "¿Cómo se llama el proceso de cocer el maíz en una solución alcalina para preparar la masa de tortillas?",
+      "respuestaCorrecta": "Nixtamalización"
+    },
+    {
+      "id": "tor_11",
+      "texto": "¿En qué año se estrenó la telenovela mexicana Rebelde?",
+      "respuestaCorrecta": "2004"
+    },
+    {
+      "id": "tor_12",
+      "texto": "¿Cuál es el planeta más cercano al Sol?",
+      "respuestaCorrecta": "Mercurio"
+    },
+    {
+      "id": "tor_13",
+      "texto": "¿Cómo se llama el reno de nariz roja de Santa Claus?",
+      "respuestaCorrecta": "Rodolfo (Rudolph)"
+    },
+    {
+      "id": "tor_14",
+      "texto": "Según la tradición, ¿cuántas posadas se celebran antes de Navidad?",
+      "respuestaCorrecta": "9 (nueve)"
+    },
+    {
+      "id": "tor_15",
+      "texto": "¿Qué especia del ponche navideño mexicano suele agregarse en forma de ramas?",
+      "respuestaCorrecta": "Canela"
+    },
+    {
+      "id": "tor_16",
+      "texto": "¿Cómo se denomina el periodo de seis años del mandato presidencial en México?",
+      "respuestaCorrecta": "Sexenio"
+    },
+    {
+      "id": "tor_17",
+      "texto": "¿Quién dio el Grito de Dolores, que marcó el inicio de la Independencia de México?",
+      "respuestaCorrecta": "Miguel Hidalgo y Costilla"
+    },
+    {
+      "id": "tor_18",
+      "texto": "¿Cuántos jugadores de cada equipo pueden estar a la vez en la cancha en un partido oficial de fútbol?",
+      "respuestaCorrecta": "11, incluido el portero"
+    },
+    {
+      "id": "tor_19",
+      "texto": "¿Quién pintó La Mona Lisa o La Gioconda?",
+      "respuestaCorrecta": "Leonardo da Vinci"
+    },
+    {
+      "id": "tor_20",
+      "texto": "¿Cuántas teclas tiene un piano acústico estándar moderno?",
+      "respuestaCorrecta": "88"
+    },
+    {
+      "id": "tor_21",
+      "texto": "¿Quién escribió la letra original del villancico «Noche de paz»?",
+      "respuestaCorrecta": "Joseph Mohr"
+    },
+    {
+      "id": "tor_22",
+      "texto": "¿Cuántas casillas tiene un tablero de ajedrez?",
+      "respuestaCorrecta": "64"
+    },
+    {
+      "id": "tor_23",
+      "texto": "¿Qué palabras llevan siempre tilde según las reglas generales: agudas, graves o esdrújulas?",
+      "respuestaCorrecta": "Las esdrújulas"
+    },
+    {
+      "id": "tor_24",
+      "texto": "¿En qué tipo de vivienda vive Bob Esponja?",
+      "respuestaCorrecta": "En una piña debajo del mar"
+    },
+    {
+      "id": "tor_25",
+      "texto": "En México, ¿cómo se completa el nombre del platillo navideño con jitomate, aceitunas y alcaparras: «bacalao a la…»?",
+      "respuestaCorrecta": "Vizcaína"
+    },
+    {
+      "id": "tor_26",
+      "texto": "¿Cuál es el animal más pesado que existe actualmente?",
+      "respuestaCorrecta": "La ballena azul"
+    },
+    {
+      "id": "tor_27",
+      "texto": "¿Qué instrumento se utiliza para medir la temperatura de una persona?",
+      "respuestaCorrecta": "Termómetro"
+    },
+    {
+      "id": "tor_28",
+      "texto": "¿Quién fue el primer ser humano en caminar sobre la Luna?",
+      "respuestaCorrecta": "Neil Armstrong"
+    },
+    {
+      "id": "tor_29",
+      "texto": "¿En qué año se estrenó la primera película de Mi pobre angelito?",
+      "respuestaCorrecta": "1990"
+    },
+    {
+      "id": "tor_30",
+      "texto": "¿Qué película es reconocida como la primera ganadora del Óscar a Mejor Película?",
+      "respuestaCorrecta": "Wings (Alas)"
     }
   ]
 }
